@@ -1,0 +1,154 @@
+CAPI=2:
+
+name: ::tte_mizar_z7:1.0.0
+description: Time-Triggered Ethernet endpoint for MicroPhase Mizar Z7 (XC7Z020)
+
+filesets:
+  rtl_clock_sync:
+    files:
+      - rtl/clock_sync/sync_master_fsm.sv
+      - rtl/clock_sync/compression_master_fsm.sv
+      - rtl/clock_sync/sync_client_fsm.sv
+      - rtl/clock_sync/pcf_handler.sv
+      - rtl/clock_sync/convergence_function.sv
+      - rtl/clock_sync/transparent_clock.sv
+      - rtl/clock_sync/clique_detection.sv
+      - rtl/clock_sync/local_clock_adjust.sv
+      - rtl/clock_sync/sync_role_config.sv
+    file_type: systemVerilogSource
+
+  rtl_timestamp:
+    files:
+      - rtl/timestamp/precise_timestamp.sv
+    file_type: systemVerilogSource
+
+  rtl_traffic_sched:
+    files:
+      - rtl/traffic_sched/tt_scheduler.sv
+      - rtl/traffic_sched/rc_policer.sv
+      - rtl/traffic_sched/be_handler.sv
+      - rtl/traffic_sched/schedule_table.sv
+      - rtl/traffic_sched/integration_cycle_counter.sv
+    file_type: systemVerilogSource
+
+  rtl_mac_sublayer:
+    files:
+      - rtl/mac_sublayer/frame_classifier.sv
+      - rtl/mac_sublayer/vl_processor.sv
+      - rtl/mac_sublayer/frame_assembler.sv
+      - rtl/mac_sublayer/frame_parser.sv
+      - rtl/mac_sublayer/crc_engine.sv
+    file_type: systemVerilogSource
+
+  rtl_redundancy:
+    files:
+      - rtl/redundancy/tt_redundancy.sv
+      - rtl/redundancy/rc_redundancy.sv
+      - rtl/redundancy/channel_manager.sv
+    file_type: systemVerilogSource
+
+  rtl_host_if:
+    files:
+      - rtl/host_if/axi_lite_regs.sv
+      - rtl/host_if/tx_data_path.sv
+      - rtl/host_if/rx_data_path.sv
+    file_type: systemVerilogSource
+
+  rtl_diagnostics:
+    files:
+      - rtl/diagnostics/sync_diagnostics.sv
+      - rtl/diagnostics/traffic_diagnostics.sv
+      - rtl/diagnostics/error_management.sv
+    file_type: systemVerilogSource
+
+  rtl_phy_if:
+    files:
+      - rtl/phy_if/rgmii_tx.sv
+      - rtl/phy_if/rgmii_rx.sv
+      - rtl/phy_if/mdio_if.sv
+    file_type: systemVerilogSource
+
+  rtl_clocking:
+    files:
+      - rtl/clocking/mmcm_wrapper.sv
+    file_type: systemVerilogSource
+
+  rtl_util:
+    files:
+      - rtl/util/led_status.sv
+      - rtl/util/key_control.sv
+      - rtl/util/odd_even_merge_sort.sv
+      - rtl/util/fifo_sync.sv
+    file_type: systemVerilogSource
+
+  rtl_top:
+    files:
+      - rtl/top/pl_tte_engine.sv
+      - rtl/top/tte_top.sv
+    file_type: systemVerilogSource
+
+  rtl_all:
+    depend:
+      - ":rtl_util"
+      - ":rtl_clock_sync"
+      - ":rtl_timestamp"
+      - ":rtl_traffic_sched"
+      - ":rtl_mac_sublayer"
+      - ":rtl_redundancy"
+      - ":rtl_host_if"
+      - ":rtl_diagnostics"
+      - ":rtl_phy_if"
+      - ":rtl_clocking"
+      - ":rtl_top"
+
+  tb_cocotb:
+    files:
+      - tb/cocotb/test_clock_sync.py
+      - tb/cocotb/test_traffic_scheduler.py
+      - tb/cocotb/test_frame_classifier.py
+      - tb/cocotb/test_convergence.py
+      - tb/cocotb/test_redundancy.py
+      - tb/cocotb/test_tte_top.py
+    file_type: pythonSource
+
+  constraints:
+    files:
+      - constraints/mizar_z7.xdc
+      - constraints/mizar_z7_ch1_emio.xdc
+    file_type: xdc
+
+targets:
+  sim:
+    default_tool: verilator
+    filesets:
+      - rtl_all
+      - tb_cocotb
+    toplevel: tte_top
+    tools:
+      verilator:
+        mode: cc
+        linters:
+          - lint-only
+          - wall
+        verilator_options:
+          - --trace
+          - --trace-structs
+          - --coverage
+          - -Wno-fatal
+          - -Wno-UNUSED
+          - -Wno-WIDTHEXPAND
+          - -Wno-WIDTHTRUNC
+          - --timescale 1ns/1ps
+
+  synth:
+    default_tool: vivado
+    filesets:
+      - rtl_all
+      - constraints
+    toplevel: tte_top
+    tools:
+      vivado:
+        part: xc7z020clg400-1
+        synth: vivado
+        opt_directive: Default
+        strategy: Vivado Implementation Defaults

@@ -1,0 +1,30 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "xlnx,zynq-7000";
+
+    fragment@0 {
+        target = <&amba>;
+
+        __overlay__ {
+            tte_engine@43c00000 {
+                compatible = "tte,mizar-z7-tte";
+                reg = <0x43c00000 0x10000>;
+                interrupt-parent = <&intc>;
+                interrupts = <0 29 4>;
+                clocks = <&clkc 0>;
+                clock-names = "fclk0";
+            };
+        };
+    };
+
+    fragment@1 {
+        target = <&gem0>;
+
+        __overlay__ {
+            phy-mode = "rgmii-id";
+            xlnx,has-mdio = <0x1>;
+        };
+    };
+};

@@ -1,0 +1,53 @@
+{
+    "cluster_cycle_len": 1000,
+    "schedule": [
+        {
+            "integration_cycle": 0,
+            "vl_id": 1,
+            "trigger_time_ns": 100000,
+            "channel_mask": 1,
+            "frame_type": 0
+        },
+        {
+            "integration_cycle": 0,
+            "vl_id": 2,
+            "trigger_time_ns": 200000,
+            "channel_mask": 1,
+            "frame_type": 0
+        },
+        {
+            "integration_cycle": 1,
+            "vl_id": 1,
+            "trigger_time_ns": 100000,
+            "channel_mask": 1,
+            "frame_type": 0
+        },
+        {
+            "integration_cycle": 1,
+            "vl_id": 3,
+            "trigger_time_ns": 300000,
+            "channel_mask": 1,
+            "frame_type": 0
+        }
+    ],
+    "vl_configs": [
+        {
+            "vl_id": 1,
+            "bag_ns": 2000000,
+            "max_jitter_ns": 500000,
+            "max_frame_size": 1500
+        },
+        {
+            "vl_id": 2,
+            "bag_ns": 4000000,
+            "max_jitter_ns": 1000000,
+            "max_frame_size": 1500
+        },
+        {
+            "vl_id": 3,
+            "bag_ns": 8000000,
+            "max_jitter_ns": 2000000,
+            "max_frame_size": 1500
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1780115424" />
+    <testcase name="test_reset" classname="test_pl_engine" file="E:\mywork\as6802\tte_mizar_z7\tb\cocotb\test_pl_engine.py" lineno="37" time="0.0056896209716796875" sim_time_ns="197.5" ratio_time="34712.329869259134" />
+    <testcase name="test_sm_role" classname="test_pl_engine" file="E:\mywork\as6802\tte_mizar_z7\tb\cocotb\test_pl_engine.py" lineno="44" time="0.0061855316162109375" sim_time_ns="247.49999999999997" ratio_time="40012.7289546716" />
+    <testcase name="test_sc_role" classname="test_pl_engine" file="E:\mywork\as6802\tte_mizar_z7\tb\cocotb\test_pl_engine.py" lineno="53" time="0.007019996643066406" sim_time_ns="247.49999999999994" ratio_time="35256.427115880986" />
+    <testcase name="test_local_clock" classname="test_pl_engine" file="E:\mywork\as6802\tte_mizar_z7\tb\cocotb\test_pl_engine.py" lineno="62" time="0.03779149055480957" sim_time_ns="1697.5" ratio_time="44917.51913140579" />
+    <testcase name="test_led_status" classname="test_pl_engine" file="E:\mywork\as6802\tte_mizar_z7\tb\cocotb\test_pl_engine.py" lineno="79" time="0.010000467300415039" sim_time_ns="447.5" ratio_time="44747.90892835856" />
+    <testcase name="test_irq_output" classname="test_pl_engine" file="E:\mywork\as6802\tte_mizar_z7\tb\cocotb\test_pl_engine.py" lineno="93" time="0.014889240264892578" sim_time_ns="697.5" ratio_time="46845.909367493994" />
+    <testcase name="test_channel_manager" classname="test_pl_engine" file="E:\mywork\as6802\tte_mizar_z7\tb\cocotb\test_pl_engine.py" lineno="103" time="0.00703740119934082" sim_time_ns="297.5" ratio_time="42274.12812955246" />
+    <testcase name="test_sync_state_progression" classname="test_pl_engine" file="E:\mywork\as6802\tte_mizar_z7\tb\cocotb\test_pl_engine.py" lineno="112" time="0.07043933868408203" sim_time_ns="2697.4999999999995" ratio_time="38295.362369856884" />
+  </testsuite>
+</testsuites>
